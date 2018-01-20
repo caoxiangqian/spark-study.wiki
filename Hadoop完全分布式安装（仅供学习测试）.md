@@ -4,12 +4,12 @@ Hadoop版本：hadoop-2.6.0-cdh5.13.1
 http://archive.cloudera.com/cdh5/cdh/5/
 
 安装环境：
-`
+```
 CentOS Linux release 7.4.1708 (Core) 
 Linux hadoop1 3.10.0-693.5.2.el7.x86_64 #1 SMP Fri Oct 20 20:32:50 UTC 2017 x86_64 x86_64 x86_64 GNU/Linux
 Java(TM) SE Runtime Environment (build 1.7.0_80-b15)
 Java HotSpot(TM) 64-Bit Server VM (build 24.80-b11, mixed mode)
-`
+```
 
 Hadoop环境信息：
 hadoop1: nameNode, dataNode, rosourceManager, nodeManager
