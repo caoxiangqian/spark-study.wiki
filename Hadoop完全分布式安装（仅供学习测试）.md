@@ -198,6 +198,10 @@ hadoop jar ~/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-*.jar wordc
 hdfs dfs -text output2/*
 ```
 
+* 查看hdfs集群信息 http://hadoop1:50070
+* 查看任务信息 http://hadoop1:8088
+* jobHistoryServer http://hadoop1:19888
+
 最后如果没有意外则已经成功了，祝你学习愉快。
 
 
