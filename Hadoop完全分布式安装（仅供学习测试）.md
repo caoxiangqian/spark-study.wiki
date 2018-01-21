@@ -52,14 +52,114 @@ export JAVA_HOME=/home/hadoop/jdk7
 		<name>hadoop.tmp.dir</name>
 		<value>/hadoop.data.base.dir</value>
 	</property>
-	<property>
-		<name>fs.hdfs.impl</name>
-		<value>org.apache.hadoop.hdfs.DistributedFileSystem</value>
-		<description>The FileSystem for hdfs: uris.</description>
-	</property>
-
 </configuration>
 ```
+* hdfs-site.xml
+```xml
+<configuration>
+	<property>
+		<name>dfs.namenode.secondary.http-address</name>
+		<value>hadoop2:50090</value>
+	</property>
+	<property>
+		<name>dfs.replication</name>
+		<value>1</value>
+	</property>
+</configuration>
+```
+* mapred-site.xml
+```xml
+<configuration>
+	<property>
+		<name>mapreduce.framework.name</name>
+		<value>yarn</value>
+	</property>
+	<property>
+		<name>mapreduce.jobhistory.address</name>
+		<value>hadoop1:10020</value>
+	</property>
+	<property>
+		<name>mapreduce.jobhistory.webapp.address</name>
+		<value>hadoop1:19888</value>
+	</property>
+</configuration>
+```
+* yarn-site.xml
+```xml
+<configuration>
+
+	<property>
+		<name>yarn.resourcemanager.hostname</name>
+		<value>hadoop1</value>
+	</property>
+	<property>
+		<name>yarn.nodemanager.aux-services</name>
+		<value>mapreduce_shuffle</value>
+	</property>
+
+	<property>
+		<name>yarn.nodemanager.resource.memory-mb</name>
+		<value>4096</value>
+		<!--表示该节点上YARN可使用的物理内存总量，默认是8192（MB），注意，如果你的节
+点内存资源不够8GB，则需要调减小这个值，而YARN不会智能的探测节点的物理内存总量。 -->
+	</property>
+	<property>
+		<name>yarn.scheduler.minimum-allocation-mb</name>
+		<value>256</value>
+		<!--单个任务可申请的最少物理内存量，默认是1024（MB），如果一个任务申请的物理
+内存量少于该值，则该对应的值改为这个数。 -->
+	</property>
+	<property>
+		<name>yarn.scheduler.maximum-allocation-mb</name>
+		<value>4096</value>
+		<!--单个任务可申请的最多物理内存量，默认是8192（MB）。 -->
+	</property>
+	<property>
+		<name>yarn.nodemanager.pmem-check-enabled</name>
+		<value>false</value>
+		<!--是否启动一个线程检查每个任务正使用的物理内存量，如果任务超出分配值，则直接将其杀掉，默认是true。 -->
+	</property>
+	<property>
+		<name>yarn.nodemanager.vmem-check-enabled</name>
+		<value>false</value>
+		<!--是否启动一个线程检查每个任务正使用的虚拟内存量，如果任务超出分配值，则直接将其杀掉，默认是true。 -->
+	</property>
+
+	<property>
+		<name>yarn.nodemanager.resource.cpu-vcores</name>
+		<value>2</value>
+	</property>
+	<property>
+		<name>yarn.scheduler.maximum-allocation-vcores</name>
+		<value>2</value>
+	</property>
+</configuration>
+```
+* slaves，如果每台主机都配置了主机名和ip的映射，那么就可以把主机名配置在此文件，配置的主机为dataNode和NodeManager，即数据存储和计算节点
+```
+hadoop1
+hadoop2
+hadoop3
+```
+
+### 关于主机名配置和ip映射关系的配置
+```shell
+[root@hadoop1 ~]# ls /etc | grep host
+host.conf
+hostname
+hosts
+hosts.allow
+hosts.deny
+[root@hadoop1 ~]# more /etc/hostname 
+hadoop1
+[root@hadoop1 ~]# more /etc/hosts
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+192.168.31.200    hadoop1
+192.168.31.201    hadoop2
+192.168.31.202    hadoop3
+```
+* 在每台主机上修改这两个文件，注意不同的主机主机名不一样
 
 
 ### 关闭防火墙，不同的系统关闭方式有点区别：
