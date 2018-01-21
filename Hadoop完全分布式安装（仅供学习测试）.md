@@ -3,7 +3,7 @@
 * Hadoop版本：hadoop-2.6.0-cdh5.13.1
 http://archive.cloudera.com/cdh5/cdh/5/
 
-* 安装环境，使用 VMVare虚拟三台虚拟机，并安装Java环境：
+* 安装环境，使用 VMware虚拟三台虚拟机，并安装Java环境：
 ```
 CentOS Linux release 7.4.1708 (Core) 
 Linux hadoop1 3.10.0-693.5.2.el7.x86_64 #1 SMP Fri Oct 20 20:32:50 UTC 2017 x86_64 x86_64 x86_64 GNU/Linux
@@ -171,4 +171,34 @@ systemctl stop firewalld
 mkdir /hadoop.data.base.dir
 chown hadoop:hadoop /hadoop.data.base.dir
 ```
+
+### 初始化NameNode，只执行一次，再次启动集群时不用再执行，在nameNode节点执行
+```shell
+hdfs namenode -format
+```
+### 启支hdfs和yarn，在nameNode节点执行
+```sh
+start-dfs.sh
+start-yarn.sh
+```
+### 启动jobHistoryServer， 在jobHistory节点执行
+```
+mr-jobhistory-daemon.sh start historyserver
+```
+
+### 测试
+```shell
+# 创建 HDFS 上的用户目录
+hdfs dfs -mkdir -p /user/hadoop
+# 将 /home/hadoop/hadoop/etc/hadoop 中的xml文件作为输入文件上传到hdfs
+hdfs dfs -put ~/hadoop/etc/hadoop/*.xml input
+# 运行一个example，统计字符出现的次数
+hadoop jar ~/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-*.jar wordcount input output2
+# 查看运行结果
+hdfs dfs -text output2/*
+```
+
+最后如果没有意外则已经成功了，祝你学习愉快。
+
+
 
